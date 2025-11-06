@@ -1,0 +1,604 @@
+
+/* --- 1. Define Local Fonts --- */
+
+@font-face {
+  font-family: 'MyCustomFont'; /* Give your font a name */
+
+  src: url('Fonts/Baftiva_Thin.otf') format('Opentype');
+
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+/* --- Works Page Specific Styles --- */
+body.works-page {
+     margin: 0;
+    padding: 0;
+    background-image: url('images/cat.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    height: 100vh;
+    background-attachment: fixed;
+    -ms-overflow-style: none;
+    -ms-overflow-style: none;
+
+}
+
+body.works-page::-webkit-scrollbar {
+    display: none;
+}
+
+
+/* --- Header Blur Effect --- */
+.header-blur-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px; /* Tall enough to cover the final header area */
+    
+    /* The Glass Effect */
+    background-color: rgba(20, 20, 20, 0.5); /* A dark, semi-transparent glass */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px); /* For Safari support */
+    
+    /* z-index stacking:
+      - .home-link (1000) - TOP
+      - .works-title (100) - MIDDLE
+      - .header-blur-bar (90) - JUST BEHIND TITLE
+      - .projects-section (default) - BOTTOM
+    */
+    z-index: 90;
+    
+    /* Hidden by default, with a smooth fade */
+    opacity: 0;
+    transition: opacity 0.3s ease-out;
+}
+
+/* This class will be added by JS to show the bar */
+.header-blur-bar.scrolled {
+    opacity: 1;
+}
+
+
+/* This centers the content */
+.works-container {
+  
+    height: 100vh;
+   
+}
+
+/* This styles the text */
+.works-title {
+    /* 1. APPLY YOUR FONT */
+    font-family: 'MyCustomFont', sans-serif; /* <-- Replace 'MyCustomFont' */
+
+    /* 2. STYLE IT */
+    font-size: 6rem; /* Or as big as you want */
+    color: #fff;
+    text-align: center;
+    letter-spacing: 4px;
+
+    position: fixed;     /* Glue it to the screen */
+    width: 100%;         /* Make it full-width */
+    top: 50%;            /* Start centered vertically */
+    left: 50%;           /* Start centered horizontally */
+
+    transform: translate(-50%, -50%);
+    transition: font-size 0.1s ease-out, top 0.1s ease-out;
+    z-index: 100;
+}
+
+/* --- Real Project Section Styles --- */
+.projects-section {
+    padding: 8vh;
+    color: white; /* We can change this per-element later */    
+}
+
+
+/* --- Skills Section --- */
+
+.skills-container {
+    /* --- The Box --- */
+    background-color: rgba(255, 255, 255, 0.05); 
+    border: 1px solid rgba(255, 255, 255, 0.1);  /* Faint border */
+    border-radius: 15px;                        
+    
+    /* --- Spacing --- */
+    padding: 1.3rem;
+    max-width: 1100px;  /* Stop it from getting too wide */
+    margin: 0 auto 2rem auto; /* Center it and add space below (auto, 4rem, auto) */
+}
+
+.skills-container h2 {
+    font-size: 2.5rem;
+    font-weight: normal; /* To match your thin font style */
+    font-family: 'MyCustomFont', sans-serif; /* Use your brand font */
+    text-align: center;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.7); /* Lower opacity (70%) */
+    letter-spacing: 2px;
+}
+
+.skills-list {
+    /* 1. Tell the <ul> to be a grid */
+    display: grid;
+    grid-template-columns: 1fr 1fr; 
+    gap: 1rem 2rem; 
+    /* 2. Remove default bullet points */
+    list-style: none;
+    padding: 0;
+    font-family: 'MyCustomFont', sans-serif;
+    letter-spacing: 2px;
+}
+
+.skills-list li {
+    font-size: 1.2rem;
+    font-family: 'MyCustomFont', sans-serif; /* This line is from Task 8.1 */
+    
+    /* --- ADD THESE FLEXBOX RULES --- */
+    display: flex;
+    align-items: center; /* Vertically centers the logo and text */
+    gap: 1rem; /* Adds 1rem of space between logo and text */
+
+
+}
+
+.skills-list li img {
+    width: 25px;  /* Or whatever size looks good */
+    height: 25px;
+    
+    /* This can help if your logos are white */
+    /* filter: invert(1); */ 
+}
+
+/* --- "More Abhinav" Link (Replaces Home Button) --- */
+
+/* This just positions the link */
+.more-abhinav-link {
+    position: fixed;
+    top: 20px;  /* A little Y-padding */
+    left: 30px; /* A little X-padding */
+    z-index: 1000; /* On top of everything */
+    text-decoration: none;
+    transition: transform 0.3s ease;
+}
+
+.more-abhinav-link:hover {
+    transform: scale(1.05); /* Slight zoom on hover */
+}
+
+/* This is YOUR code for the text style */
+.personal-text {
+    /* 1. Use a big, bold font */
+    font-family: 'Caveat', cursive ;
+    font-weight: 700; /* Bolder is better */
+    font-size: 2.5rem; /* Adjust as needed */
+    
+    
+    /* 2. Set the image texture */
+    /* Make sure this image is in your NEW project folder! */
+    background-image: url('images/experience.jpeg');
+    background-size: cover;
+    background-position: bottom;
+    
+    /* 3. This is the magic: Clip the background to the text */
+    -webkit-background-clip: text;
+    background-clip: text;
+    
+    /* 4. Make the text color transparent to show the texture */
+    color: transparent;
+}
+
+.scroll-indicator {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%); /* Centers it perfectly */
+    
+    font-family: 'MyCustomFont', sans-serif;
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.4); /* Low opacity */
+    letter-spacing: 1px;
+    
+    z-index: 100; /* Above content, below home-link */
+    
+    /* This is key for the JS fade-out! */
+    transition: opacity 0.3s ease-out; 
+}
+
+/* --- Learning Section --- */
+
+.learning-container {
+    /* --- The Box (Same as skills) --- */
+    background-color: rgba(255, 255, 255, 0.05); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    
+    /* --- Spacing (Smaller) --- */
+    padding: 1rem 1.3rem; /* Less top/bottom padding */
+    max-width: 1100px;
+    margin: 0 auto 2rem auto; /* Same as skills */
+}
+
+.learning-container h2 {
+    /* --- Same as skills h2 --- */
+    font-size: 2.5rem;
+    font-weight: normal;
+    font-family: 'MyCustomFont', sans-serif;
+    text-align: center;
+    margin-bottom: 1.5rem; /* A little less margin */
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 2px;
+}
+
+.learning-list {
+    /* --- Same as skills-list --- */
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columns */
+    gap: 1rem 2rem; 
+    list-style: none;
+    padding: 0;
+    font-family: 'MyCustomFont', sans-serif;
+    letter-spacing: 2px;
+}
+
+.learning-list li {
+    /* --- Same as skills-list li --- */
+    font-size: 1.2rem;
+    font-family: 'MyCustomFont', sans-serif;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.learning-list li img {
+    /* --- Same as skills-list li img --- */
+    width: 25px;
+    height: 25px;
+}
+
+
+/* --- Project Showcase Cluster --- */
+
+/* This is the container */
+.project-grid {
+    position: relative;
+    width: 100%;
+    max-width: 900px; /* Max width of the cluster */
+    height: 500px; /* We need a fixed height for positioning */
+    margin: 4rem auto 1.5rem auto; /* Center the cluster */
+}
+
+/* This is each individual card */
+.work-item {
+    position: absolute;
+    width: 300px; /* Width of the cards */
+    height: 420px; /* Height of the cards */
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    cursor: pointer;
+    transition: transform 0.3s ease; /* Smooth transition */
+}
+
+.work-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Ensures image fills the card */
+}
+
+/* --- Individual Card Positions & Rotations --- */
+/* This is where the magic is. Tweak these values! */
+#work-1 {
+    top: 0;
+    left: 50px;
+    transform: rotate(-10deg);
+    z-index: 1;
+}
+#work-2 {
+    top: 40px;
+    left: 300px;
+    transform: rotate(5deg);
+    z-index: 2; /* This card is on top */
+}
+#work-3 {
+    top: 20px;
+    left: 550px;
+    transform: rotate(12deg);
+    z-index: 1;
+}
+#work-4 {
+    top: 80px;
+    left: 150px;
+    transform: rotate(-5deg);
+    z-index: 2; /* This card is on top */
+}
+
+/* --- Hover Interaction --- */
+.work-item:hover {
+    transform: scale(1.05) rotate(0deg) !important; /* Straighten and scale up */
+    z-index: 10 !important; /* Bring to the very front */
+}
+
+/* --- Video Modal Styles --- */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed;
+    z-index: 1001; /* On top of everything */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.8); /* Dark overlay */
+    backdrop-filter: blur(5px);
+    z-index: 1002;
+}
+
+.modal-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 900px;
+    z-index: 1003; /* On top of the overlay */
+
+    /* --- ADD THESE "GLASS" STYLES --- */
+    background-color: rgba(25, 25, 25, 0.8); /* Dark, semi-solid glass */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px; /* Round the whole modal */
+    padding: 1.5rem; /* Give it space */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    backdrop-filter: blur(5px); /* This blurs what's *behind* the modal */
+    
+    /* Clean up box-model */
+    box-sizing: border-box;
+}
+
+/* --- Modal Footer Note --- */
+.modal-footer-note {
+    padding-top: 1rem; /* Space between video and text */
+    text-align: center;
+    font-family: 'MyCustomFont', sans-serif;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.5); /* Subtle text */
+}
+
+/* This wrapper creates the 16:9 aspect ratio box */
+.modal-content .video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 ratio (9 / 16 = 0.5625) */
+    height: 0;
+    overflow: hidden;
+    border-radius: 10px; /* Put the radius on the wrapper */
+}
+
+/* This makes the iframe fill the wrapper */
+.modal-content iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none; /* Just in case */
+}
+
+.close-button {
+    position: absolute;
+    top: -40px; /* Position it above the video */
+    right: 0;
+    color: #fff;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    z-index: 1004;
+}
+
+.close-button:hover {
+    color: #bbb;
+}
+
+/* --- Rotating Text --- */
+.rotating-text-container {
+    /* Sizing and spacing */
+    max-width: 900px;
+    margin: 1rem auto 3rem auto; /* Add space above/below */
+    padding: 1rem;
+    height: 50px; /* Give it a fixed height to prevent page jumping */
+    
+    /* Font styles */
+    font-family: 'MyCustomFont', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 1.5px;
+    color: rgba(255, 255, 255, 0.9); /* Subtle color */
+    text-align: center;
+    
+    /* This is key for the stacking */
+    position: relative; 
+}
+
+.rotating-text-item {
+    /* Stack all items on top of each other */
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%); /* Vertically center */
+    
+    /* Animation setup */
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+/* This is the *only* visible item */
+.rotating-text-item.active {
+    opacity: 1;
+}
+
+/* --- Site Footer --- */
+.site-footer {
+    width: 100%;
+    padding: 3rem 1rem;
+    text-align: center;
+    font-family: 'MyCustomFont', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.4); /* Very subtle */
+}
+
+/* --- Header Social Links (Replaces Contact Button) --- */
+.header-social-links {
+    position: fixed;
+    top: 30px;
+    right: 40px; /* A little padding from the edge */
+    z-index: 1000;
+    
+    display: flex; /* Makes icons horizontal */
+    gap: 1.5rem; /* Space between icons (e.g., 24px) */
+}
+
+.header-social-links a {
+    color: #fff;
+    font-size: 1.5rem; /* Big, clear icons */
+    text-decoration: none;
+    opacity: 0.8; /* A little subtle */
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    cursor: pointer;
+}
+
+.header-social-links a:hover {
+    opacity: 1; /* Fully visible on hover */
+    transform: scale(1.15); /* Slight pop on hover */
+}
+
+/* --- Contact Form Section --- */
+.contact-section {
+    max-width: 800px; /* Or 1100px, like your skills box */
+    margin: 4rem auto 4rem auto;
+    
+    /* The glass box */
+    background-color: rgba(255, 255, 255, 0.05); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.contact-section h2 {
+    font-size: 2.5rem;
+    font-weight: normal;
+    font-family: 'MyCustomFont', sans-serif;
+    text-align: center;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 2px;
+}
+
+.contact-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-family: 'MyCustomFont', sans-serif;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 1px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    
+    /* Remove default white */
+    background-color: rgba(0, 0, 0, 0.2); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    
+    color: #fff; /* White text for typing */
+    font-family: 'Poppins', sans-serif; /* Use a readable font */
+    font-size: 1rem;
+    
+    /* Clean up box-model */
+    box-sizing: border-box; 
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    /* Add a clean focus outline */
+    outline: none;
+    border-color: #fff;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
+}
+
+.contact-form .submit-btn {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    
+    font-family: 'MyCustomFont', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    
+    background-color: #fff;
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.contact-form .submit-btn:hover {
+    background-color: #ccc;
+    transform: scale(1.02);
+}
+
+/* --- More Work (Drive) Link --- */
+.more-work-link {
+    text-align: center;
+    font-family: 'MyCustomFont', sans-serif;
+    font-size: 1.3rem; /* A good, readable size */
+    color: rgba(255, 255, 255, 0.6); /* Subtle color */
+    letter-spacing: 1px;
+    
+    /* This pulls it up into the empty space */
+    margin: -1.5rem auto 3rem auto; 
+}
+
+.more-work-link a {
+    color: #fff; /* Make "Google Drive" white */
+    font-weight: 700; /* Bolder */
+    text-decoration: underline;
+    transition: color 0.3s ease;
+}
+
+.more-work-link a:hover {
+    color: #ccc; /* Simple hover effect */
+}
+
+/* --- Click Hint for Videos --- */
+.click-hint {
+    text-align: center;
+    font-family: 'MyCustomFont', sans-serif;
+    font-size: 1.1rem; /* A bit smaller than the main text */
+    letter-spacing: 1px;
+    color: rgba(255, 255, 255, 0.5); /* 50% opacity */
+    
+    /* Set top/bottom margin */
+    margin: 0 auto 0.5rem auto; 
+}
+
