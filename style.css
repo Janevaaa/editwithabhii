@@ -1,333 +1,276 @@
+/* ============================================
+   STYLE.CSS — editwithabhii Portfolio
+   Organised by document flow
+   ============================================ */
 
-/* --- 1. Define Local Fonts --- */
+/* --- 0. Reset & Global Box-Sizing --- */
 
-@font-face {
-  font-family: 'MyCustomFont'; /* Give your font a name */
-
-  src: url('Fonts/Baftiva_Thin.otf') format('Opentype');
-
-  font-weight: normal;
-  font-style: normal;
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
+/* --- 1. Custom Font --- */
 
-/* --- Works Page Specific Styles --- */
+@font-face {
+    font-family: 'MyCustomFont';
+    src: url('Fonts/Baftiva_Thin.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* --- 2. Body / Page Base --- */
+
 body.works-page {
-     margin: 0;
+    margin: 0;
     padding: 0;
     background-image: url('images/cat.jpg');
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
-    height: 100vh;
     background-attachment: fixed;
-    -ms-overflow-style: none;
-    -ms-overflow-style: none;
+    height: 100vh;
 
+    /* Base typography — inherited by all children */
+    font-family: 'MyCustomFont', sans-serif;
+    letter-spacing: 1px;
+    color: #fff;
+
+    /* Hide scrollbar */
+    -ms-overflow-style: none;
 }
 
 body.works-page::-webkit-scrollbar {
     display: none;
 }
 
+/* --- 3. Header / Navigation --- */
 
-/* --- Header Blur Effect --- */
+/* Blur bar that appears on scroll */
 .header-blur-bar {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
-    height: 90px; /* Tall enough to cover the final header area */
-    
-    /* The Glass Effect */
-    background-color: rgba(20, 20, 20, 0.5); /* A dark, semi-transparent glass */
+    height: 90px;
+    background-color: rgba(20, 20, 20, 0.5);
     backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px); /* For Safari support */
-    
-    /* z-index stacking:
-      - .home-link (1000) - TOP
-      - .works-title (100) - MIDDLE
-      - .header-blur-bar (90) - JUST BEHIND TITLE
-      - .projects-section (default) - BOTTOM
-    */
+    -webkit-backdrop-filter: blur(10px);
     z-index: 90;
-    
-    /* Hidden by default, with a smooth fade */
     opacity: 0;
     transition: opacity 0.3s ease-out;
 }
 
-/* This class will be added by JS to show the bar */
 .header-blur-bar.scrolled {
     opacity: 1;
 }
 
-
-/* This centers the content */
-.works-container {
-  
-    height: 100vh;
-   
-}
-
-/* This styles the text */
-.works-title {
-    /* 1. APPLY YOUR FONT */
-    font-family: 'MyCustomFont', sans-serif; /* <-- Replace 'MyCustomFont' */
-
-    /* 2. STYLE IT */
-    font-size: 6rem; /* Or as big as you want */
-    color: #fff;
-    text-align: center;
-    letter-spacing: 4px;
-
-    position: fixed;     /* Glue it to the screen */
-    width: 100%;         /* Make it full-width */
-    top: 50%;            /* Start centered vertically */
-    left: 50%;           /* Start centered horizontally */
-
-    transform: translate(-50%, -50%);
-    transition: font-size 0.1s ease-out, top 0.1s ease-out;
-    z-index: 100;
-}
-
-/* --- Real Project Section Styles --- */
-.projects-section {
-    padding: 8vh;
-    color: white; /* We can change this per-element later */    
-}
-
-
-/* --- Skills Section --- */
-
-.skills-container {
-    /* --- The Box --- */
-    background-color: rgba(255, 255, 255, 0.05); 
-    border: 1px solid rgba(255, 255, 255, 0.1);  /* Faint border */
-    border-radius: 15px;                        
-    
-    /* --- Spacing --- */
-    padding: 1.3rem;
-    max-width: 1100px;  /* Stop it from getting too wide */
-    margin: 0 auto 2rem auto; /* Center it and add space below (auto, 4rem, auto) */
-}
-
-.skills-container h2 {
-    font-size: 2.5rem;
-    font-weight: normal; /* To match your thin font style */
-    font-family: 'MyCustomFont', sans-serif; /* Use your brand font */
-    text-align: center;
-    margin-bottom: 2rem;
-    color: rgba(255, 255, 255, 0.7); /* Lower opacity (70%) */
-    letter-spacing: 2px;
-}
-
-.skills-list {
-    /* 1. Tell the <ul> to be a grid */
-    display: grid;
-    grid-template-columns: 1fr 1fr; 
-    gap: 1rem 2rem; 
-    /* 2. Remove default bullet points */
-    list-style: none;
-    padding: 0;
-    font-family: 'MyCustomFont', sans-serif;
-    letter-spacing: 2px;
-}
-
-.skills-list li {
-    font-size: 1.2rem;
-    font-family: 'MyCustomFont', sans-serif; /* This line is from Task 8.1 */
-    
-    /* --- ADD THESE FLEXBOX RULES --- */
-    display: flex;
-    align-items: center; /* Vertically centers the logo and text */
-    gap: 1rem; /* Adds 1rem of space between logo and text */
-
-
-}
-
-.skills-list li img {
-    width: 25px;  /* Or whatever size looks good */
-    height: 25px;
-    
-    /* This can help if your logos are white */
-    /* filter: invert(1); */ 
-}
-
-/* --- "More Abhinav" Link (Replaces Home Button) --- */
-
-/* This just positions the link */
+/* "More Abhinav" link — top-left */
 .more-abhinav-link {
     position: fixed;
-    top: 20px;  /* A little Y-padding */
-    left: 30px; /* A little X-padding */
-    z-index: 1000; /* On top of everything */
+    top: 20px;
+    left: 30px;
+    z-index: 1000;
     text-decoration: none;
     transition: transform 0.3s ease;
 }
 
 .more-abhinav-link:hover {
-    transform: scale(1.05); /* Slight zoom on hover */
+    transform: scale(1.05);
 }
 
-/* This is YOUR code for the text style */
 .personal-text {
-    /* 1. Use a big, bold font */
-    font-family: 'Caveat', cursive ;
-    font-weight: 700; /* Bolder is better */
-    font-size: 2.5rem; /* Adjust as needed */
-    
-    
-    /* 2. Set the image texture */
-    /* Make sure this image is in your NEW project folder! */
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 2.5rem;
     background-image: url('images/experience.jpeg');
     background-size: cover;
     background-position: bottom;
-    
-    /* 3. This is the magic: Clip the background to the text */
     -webkit-background-clip: text;
     background-clip: text;
-    
-    /* 4. Make the text color transparent to show the texture */
     color: transparent;
 }
+
+/* Social links — top-right */
+.header-social-links {
+    position: fixed;
+    top: 30px;
+    right: 40px;
+    z-index: 1000;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.header-social-links a {
+    color: #fff;
+    font-size: 1.5rem;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.header-social-links a:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* --- 4. Scroll Indicator --- */
 
 .scroll-indicator {
     position: fixed;
     bottom: 30px;
     left: 50%;
-    transform: translateX(-50%); /* Centers it perfectly */
-    
-    font-family: 'MyCustomFont', sans-serif;
+    transform: translateX(-50%);
     font-size: 1.5rem;
-    color: rgba(255, 255, 255, 0.4); /* Low opacity */
-    letter-spacing: 1px;
-    
-    z-index: 100; /* Above content, below home-link */
-    
-    /* This is key for the JS fade-out! */
-    transition: opacity 0.3s ease-out; 
+    color: rgba(255, 255, 255, 0.4);
+    z-index: 100;
+    transition: opacity 0.3s ease-out;
 }
 
-/* --- Learning Section --- */
+/* --- 5. Hero Title --- */
 
-.learning-container {
-    /* --- The Box (Same as skills) --- */
-    background-color: rgba(255, 255, 255, 0.05); 
+.works-container {
+    height: 100vh;
+}
+
+.works-title {
+    font-size: 6rem;
+    text-align: center;
+    letter-spacing: 4px;
+    position: fixed;
+    width: 100%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    transition: font-size 0.1s ease-out, top 0.1s ease-out;
+    z-index: 100;
+}
+
+/* --- 6. Main Content Area --- */
+
+.projects-section {
+    padding: 8vh;
+}
+
+/* --- 7. Shared Card Container (Skills + Learning) --- */
+
+.card-container {
+    background-color: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 15px;
-    
-    /* --- Spacing (Smaller) --- */
-    padding: 1rem 1.3rem; /* Less top/bottom padding */
+    padding: 1.3rem;
     max-width: 1100px;
-    margin: 0 auto 2rem auto; /* Same as skills */
+    margin: 0 auto 2rem auto;
 }
 
-.learning-container h2 {
-    /* --- Same as skills h2 --- */
+.card-container h2 {
     font-size: 2.5rem;
     font-weight: normal;
-    font-family: 'MyCustomFont', sans-serif;
     text-align: center;
-    margin-bottom: 1.5rem; /* A little less margin */
+    margin-bottom: 2rem;
     color: rgba(255, 255, 255, 0.7);
     letter-spacing: 2px;
 }
 
-.learning-list {
-    /* --- Same as skills-list --- */
+.card-list {
     display: grid;
-    grid-template-columns: 1fr 1fr; /* 2 columns */
-    gap: 1rem 2rem; 
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem 2rem;
     list-style: none;
     padding: 0;
-    font-family: 'MyCustomFont', sans-serif;
     letter-spacing: 2px;
 }
 
-.learning-list li {
-    /* --- Same as skills-list li --- */
+.card-list li {
     font-size: 1.2rem;
-    font-family: 'MyCustomFont', sans-serif;
     display: flex;
     align-items: center;
     gap: 1rem;
 }
 
-.learning-list li img {
-    /* --- Same as skills-list li img --- */
+.card-list li img {
     width: 25px;
     height: 25px;
 }
 
+/* --- Learning-specific overrides --- */
 
-/* --- Project Showcase Cluster --- */
+.learning-container {
+    padding: 1rem 1.3rem;
+}
 
-/* This is the container */
+.learning-container h2 {
+    margin-bottom: 1.5rem;
+}
+
+/* --- 8. Project Grid (Card Cluster) --- */
+
 .project-grid {
     position: relative;
     width: 100%;
-    max-width: 900px; /* Max width of the cluster */
-    height: 500px; /* We need a fixed height for positioning */
-    margin: 4rem auto 1.5rem auto; /* Center the cluster */
+    max-width: 900px;
+    height: 500px;
+    margin: 4rem auto 1.5rem auto;
 }
 
-/* This is each individual card */
 .work-item {
     position: absolute;
-    width: 300px; /* Width of the cards */
-    height: 420px; /* Height of the cards */
+    width: 300px;
+    height: 420px;
     border-radius: 16px;
     overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
     cursor: pointer;
-    transition: transform 0.3s ease; /* Smooth transition */
+    transition: transform 0.3s ease;
 }
 
 .work-item img {
     width: 100%;
     height: 100%;
-    object-fit: cover; /* Ensures image fills the card */
+    object-fit: cover;
 }
 
-/* --- Individual Card Positions & Rotations --- */
-/* This is where the magic is. Tweak these values! */
+/* Individual card positions & rotations */
 #work-1 {
     top: 0;
     left: 50px;
     transform: rotate(-10deg);
     z-index: 1;
 }
+
 #work-2 {
     top: 40px;
     left: 300px;
     transform: rotate(5deg);
-    z-index: 2; /* This card is on top */
+    z-index: 2;
 }
+
 #work-3 {
     top: 20px;
     left: 550px;
     transform: rotate(12deg);
     z-index: 1;
 }
+
 #work-4 {
     top: 80px;
     left: 150px;
     transform: rotate(-5deg);
-    z-index: 2; /* This card is on top */
+    z-index: 2;
 }
 
-/* --- Hover Interaction --- */
 .work-item:hover {
-    transform: scale(1.05) rotate(0deg) !important; /* Straighten and scale up */
-    z-index: 10 !important; /* Bring to the very front */
+    transform: scale(1.05) rotate(0deg) !important;
+    z-index: 10 !important;
 }
 
-/* --- Video Modal Styles --- */
+/* --- 9. Video Modal --- */
+
 .modal {
-    display: none; /* Hidden by default */
+    display: none;
     position: fixed;
-    z-index: 1001; /* On top of everything */
+    z-index: 1001;
     top: 0;
     left: 0;
     width: 100%;
@@ -341,7 +284,7 @@ body.works-page::-webkit-scrollbar {
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.8); /* Dark overlay */
+    background-color: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(5px);
     z-index: 1002;
 }
@@ -353,52 +296,43 @@ body.works-page::-webkit-scrollbar {
     transform: translate(-50%, -50%);
     width: 80%;
     max-width: 900px;
-    z-index: 1003; /* On top of the overlay */
-
-    /* --- ADD THESE "GLASS" STYLES --- */
-    background-color: rgba(25, 25, 25, 0.8); /* Dark, semi-solid glass */
+    z-index: 1003;
+    background-color: rgba(25, 25, 25, 0.8);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 15px; /* Round the whole modal */
-    padding: 1.5rem; /* Give it space */
-    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    backdrop-filter: blur(5px); /* This blurs what's *behind* the modal */
-    
-    /* Clean up box-model */
-    box-sizing: border-box;
+    border-radius: 15px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(5px);
 }
 
-/* --- Modal Footer Note --- */
-.modal-footer-note {
-    padding-top: 1rem; /* Space between video and text */
-    text-align: center;
-    font-family: 'MyCustomFont', sans-serif;
-    font-size: 0.9rem;
-    letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.5); /* Subtle text */
-}
-
-/* This wrapper creates the 16:9 aspect ratio box */
 .modal-content .video-container {
     position: relative;
-    padding-bottom: 56.25%; /* 16:9 ratio (9 / 16 = 0.5625) */
+    padding-bottom: 56.25%;
+    /* 16:9 ratio */
     height: 0;
     overflow: hidden;
-    border-radius: 10px; /* Put the radius on the wrapper */
+    border-radius: 10px;
 }
 
-/* This makes the iframe fill the wrapper */
 .modal-content iframe {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    border: none; /* Just in case */
+    border: none;
+}
+
+.modal-footer-note {
+    padding-top: 1rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: rgba(255, 255, 255, 0.5);
 }
 
 .close-button {
     position: absolute;
-    top: -40px; /* Position it above the video */
+    top: -40px;
     right: 0;
     color: #fff;
     font-size: 35px;
@@ -412,86 +346,69 @@ body.works-page::-webkit-scrollbar {
     color: #bbb;
 }
 
-/* --- Rotating Text --- */
+/* --- 10. Click Hint --- */
+
+.click-hint {
+    text-align: center;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0 auto 0.5rem auto;
+}
+
+/* --- 11. Rotating Stats Text --- */
+
 .rotating-text-container {
-    /* Sizing and spacing */
     max-width: 900px;
-    margin: 1rem auto 3rem auto; /* Add space above/below */
+    margin: 1rem auto 3rem auto;
     padding: 1rem;
-    height: 50px; /* Give it a fixed height to prevent page jumping */
-    
-    /* Font styles */
-    font-family: 'MyCustomFont', sans-serif;
+    height: 50px;
     font-size: 2rem;
     letter-spacing: 1.5px;
-    color: rgba(255, 255, 255, 0.9); /* Subtle color */
+    color: rgba(255, 255, 255, 0.9);
     text-align: center;
-    
-    /* This is key for the stacking */
-    position: relative; 
+    position: relative;
 }
 
 .rotating-text-item {
-    /* Stack all items on top of each other */
     position: absolute;
     top: 50%;
     left: 0;
     right: 0;
-    transform: translateY(-50%); /* Vertically center */
-    
-    /* Animation setup */
+    transform: translateY(-50%);
     opacity: 0;
     transition: opacity 0.5s ease-in-out;
 }
 
-/* This is the *only* visible item */
 .rotating-text-item.active {
     opacity: 1;
 }
 
-/* --- Site Footer --- */
-.site-footer {
-    width: 100%;
-    padding: 3rem 1rem;
+/* --- 12. More Work (Drive) Link --- */
+
+.more-work-link {
     text-align: center;
-    font-family: 'MyCustomFont', sans-serif;
-    font-size: 1rem;
-    letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.4); /* Very subtle */
+    font-size: 1.3rem;
+    color: rgba(255, 255, 255, 0.6);
+    margin: -1.5rem auto 3rem auto;
 }
 
-/* --- Header Social Links (Replaces Contact Button) --- */
-.header-social-links {
-    position: fixed;
-    top: 30px;
-    right: 40px; /* A little padding from the edge */
-    z-index: 1000;
-    
-    display: flex; /* Makes icons horizontal */
-    gap: 1.5rem; /* Space between icons (e.g., 24px) */
-}
-
-.header-social-links a {
+.more-work-link a {
     color: #fff;
-    font-size: 1.5rem; /* Big, clear icons */
-    text-decoration: none;
-    opacity: 0.8; /* A little subtle */
-    transition: opacity 0.3s ease, transform 0.3s ease;
-    cursor: pointer;
+    font-weight: 700;
+    text-decoration: underline;
+    transition: color 0.3s ease;
 }
 
-.header-social-links a:hover {
-    opacity: 1; /* Fully visible on hover */
-    transform: scale(1.15); /* Slight pop on hover */
+.more-work-link a:hover {
+    color: #ccc;
 }
 
-/* --- Contact Form Section --- */
+/* --- 13. Contact Form --- */
+
 .contact-section {
-    max-width: 800px; /* Or 1100px, like your skills box */
-    margin: 4rem auto 4rem auto;
-    
-    /* The glass box */
-    background-color: rgba(255, 255, 255, 0.05); 
+    max-width: 800px;
+    margin: 4rem auto;
+    background-color: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 15px;
     padding: 2rem;
@@ -500,7 +417,6 @@ body.works-page::-webkit-scrollbar {
 .contact-section h2 {
     font-size: 2.5rem;
     font-weight: normal;
-    font-family: 'MyCustomFont', sans-serif;
     text-align: center;
     margin-bottom: 2rem;
     color: rgba(255, 255, 255, 0.7);
@@ -514,32 +430,23 @@ body.works-page::-webkit-scrollbar {
 .contact-form label {
     display: block;
     margin-bottom: 0.5rem;
-    font-family: 'MyCustomFont', sans-serif;
     color: rgba(255, 255, 255, 0.7);
-    letter-spacing: 1px;
 }
 
 .contact-form input,
 .contact-form textarea {
     width: 100%;
     padding: 0.8rem;
-    
-    /* Remove default white */
-    background-color: rgba(0, 0, 0, 0.2); 
+    background-color: rgba(0, 0, 0, 0.2);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 8px;
-    
-    color: #fff; /* White text for typing */
-    font-family: 'Poppins', sans-serif; /* Use a readable font */
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
     font-size: 1rem;
-    
-    /* Clean up box-model */
-    box-sizing: border-box; 
 }
 
 .contact-form input:focus,
 .contact-form textarea:focus {
-    /* Add a clean focus outline */
     outline: none;
     border-color: #fff;
     box-shadow: 0 0 10px rgba(255, 255, 255, 0.2);
@@ -549,11 +456,8 @@ body.works-page::-webkit-scrollbar {
     display: block;
     width: 100%;
     padding: 1rem;
-    
-    font-family: 'MyCustomFont', sans-serif;
     font-size: 1.2rem;
     letter-spacing: 2px;
-    
     background-color: #fff;
     color: #000;
     border: none;
@@ -567,38 +471,105 @@ body.works-page::-webkit-scrollbar {
     transform: scale(1.02);
 }
 
-/* --- More Work (Drive) Link --- */
-.more-work-link {
+/* --- 14. Footer --- */
+
+.site-footer {
+    width: 100%;
+    padding: 3rem 1rem;
     text-align: center;
-    font-family: 'MyCustomFont', sans-serif;
-    font-size: 1.3rem; /* A good, readable size */
-    color: rgba(255, 255, 255, 0.6); /* Subtle color */
-    letter-spacing: 1px;
-    
-    /* This pulls it up into the empty space */
-    margin: -1.5rem auto 3rem auto; 
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.4);
 }
 
-.more-work-link a {
-    color: #fff; /* Make "Google Drive" white */
-    font-weight: 700; /* Bolder */
-    text-decoration: underline;
-    transition: color 0.3s ease;
-}
+/* ============================================
+   15. Responsive — Mobile (≤ 768px)
+   ============================================ */
 
-.more-work-link a:hover {
-    color: #ccc; /* Simple hover effect */
-}
+@media (max-width: 768px) {
 
-/* --- Click Hint for Videos --- */
-.click-hint {
-    text-align: center;
-    font-family: 'MyCustomFont', sans-serif;
-    font-size: 1.1rem; /* A bit smaller than the main text */
-    letter-spacing: 1px;
-    color: rgba(255, 255, 255, 0.5); /* 50% opacity */
-    
-    /* Set top/bottom margin */
-    margin: 0 auto 0.5rem auto; 
-}
+    /* Header */
+    .more-abhinav-link {
+        top: 15px;
+        left: 15px;
+    }
 
+    .personal-text {
+        font-size: 1.8rem;
+    }
+
+    .header-social-links {
+        top: 20px;
+        right: 15px;
+        gap: 1rem;
+    }
+
+    .header-social-links a {
+        font-size: 1.2rem;
+    }
+
+    /* Hero */
+    .works-title {
+        font-size: 3rem;
+        letter-spacing: 2px;
+    }
+
+    /* Main content */
+    .projects-section {
+        padding: 4vh 1rem;
+    }
+
+    /* Skills / Learning cards */
+    .card-list {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+    }
+
+    /* Project grid — stack vertically */
+    .project-grid {
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        margin: 2rem auto;
+    }
+
+    .work-item {
+        position: static;
+        width: 90%;
+        max-width: 320px;
+        height: 400px;
+        transform: none !important;
+    }
+
+    .work-item:hover {
+        transform: scale(1.03) !important;
+    }
+
+    /* Modal */
+    .modal-content {
+        width: 95%;
+        padding: 1rem;
+    }
+
+    .close-button {
+        top: -35px;
+        font-size: 28px;
+    }
+
+    /* Rotating text */
+    .rotating-text-container {
+        font-size: 1.2rem;
+        height: 60px;
+    }
+
+    /* Contact */
+    .contact-section {
+        margin: 2rem 1rem;
+        padding: 1.5rem;
+    }
+
+    .contact-section h2 {
+        font-size: 2rem;
+    }
+}
