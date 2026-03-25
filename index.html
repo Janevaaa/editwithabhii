@@ -16,33 +16,108 @@
 <body class="works-page">
 
     <!-- ===== Header / Navigation ===== -->
-    <header>
-        <div class="header-blur-bar"></div>
+    <header class="linktree-header" id="main-header">
+        <div class="header-container">
+            <div class="header-brand">
+                <img src="images/logopngremoved .png" alt="Work with Abhinav Logo" class="logo-img">
+            </div>
 
-        <a href="more.html" class="more-abhinav-link">
-            <span class="personal-text">More Abhinav</span>
-        </a>
+            <nav class="header-nav">
+                <a href="more.html" class="nav-item">More Abhinav</a>
+                <a href="#work-1" class="nav-item">Projects</a>
+            </nav>
 
-        <nav class="header-social-links">
-            <a href="https://github.com/Janevaaa" target="_blank" rel="noopener noreferrer" title="GitHub"><i
-                    class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/abhinav-pandey-296998334/" target="_blank" rel="noopener noreferrer"
-                title="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="https://x.com/satyamknowsshit?t=Da6FZ0O8CM7ZIo994i7BSw&s=09" target="_blank"
-                rel="noopener noreferrer" title="X / Twitter"><i class="fab fa-twitter"></i></a>
-            <a href="https://www.instagram.com/_janevaaa/" target="_blank" rel="noopener noreferrer"
-                title="Instagram"><i class="fab fa-instagram"></i></a>
-        </nav>
+            <div class="header-actions">
+                <a href="https://github.com/Janevaaa" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/workwithabhinavv/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/_janevaaa/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+
+            <!-- Hamburger (mobile only) -->
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown (inside header glass) -->
+        <div class="mobile-dropdown" id="mobile-dropdown">
+            <nav class="dropdown-nav">
+                <a href="more.html" class="dropdown-link">More Abhinav</a>
+                <a href="#skills" class="dropdown-link">Skills</a>
+                <a href="#contact" class="dropdown-link">Contact</a>
+            </nav>
+            <div class="dropdown-socials">
+                <a href="https://github.com/Janevaaa" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/workwithabhinavv/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/_janevaaa/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
     </header>
 
-    <!-- ===== Scroll Indicator ===== -->
-    <div class="scroll-indicator">
-        scroll down 👇
-    </div>
+
 
     <!-- ===== Hero Title ===== -->
-    <div class="works-container">
-        <h1 class="works-title">Work with Abhinav</h1>
+    <div class="hero-slider-container">
+    <div class="video-slider">
+        <div class="video-card active" data-index="0" data-info="A cinematic edit showcasing achievements and growth milestones.">
+            <video src="videos/video1.mp4" loop muted playsinline></video>
+            <button class="info-btn" title="Info"><i class="fas fa-info"></i></button>
+            <div class="info-popup">A cinematic edit showcasing achievements and growth milestones.</div>
+            <div class="video-controls">
+                <button class="control-btn play-pause-btn" title="Play/Pause"><i class="fas fa-pause"></i></button>
+                <button class="control-btn mute-btn" title="Mute/Unmute"><i class="fas fa-volume-mute"></i></button>
+            </div>
+        </div>
+        <div class="video-card" data-index="1" data-info="Engaging social media content designed to boost organic reach.">
+            <video src="videos/video2.mp4" loop muted playsinline></video>
+            <button class="info-btn" title="Info"><i class="fas fa-info"></i></button>
+            <div class="info-popup">Engaging social media content designed to boost organic reach.</div>
+            <div class="video-controls">
+                <button class="control-btn play-pause-btn" title="Play/Pause"><i class="fas fa-pause"></i></button>
+                <button class="control-btn mute-btn" title="Mute/Unmute"><i class="fas fa-volume-mute"></i></button>
+            </div>
+        </div>
+        <div class="video-card" data-index="2" data-info="Creative storytelling and brand narrative through visual editing.">
+            <video src="videos/video3.mp4" loop muted playsinline></video>
+            <button class="info-btn" title="Info"><i class="fas fa-info"></i></button>
+            <div class="info-popup">Creative storytelling and brand narrative through visual editing.</div>
+            <div class="video-controls">
+                <button class="control-btn play-pause-btn" title="Play/Pause"><i class="fas fa-pause"></i></button>
+                <button class="control-btn mute-btn" title="Mute/Unmute"><i class="fas fa-volume-mute"></i></button>
+            </div>
+        </div>
+        <div class="video-card" data-index="3" data-info="Professional reel editing for client pages and personal brand.">
+            <video src="videos/video4.mp4" loop muted playsinline></video>
+            <button class="info-btn" title="Info"><i class="fas fa-info"></i></button>
+            <div class="info-popup">Professional reel editing for client pages and personal brand.</div>
+            <div class="video-controls">
+                <button class="control-btn play-pause-btn" title="Play/Pause"><i class="fas fa-pause"></i></button>
+                <button class="control-btn mute-btn" title="Mute/Unmute"><i class="fas fa-volume-mute"></i></button>
+            </div>
+        </div>
+    </div>
+    
+    <button class="slider-arrow prev-arrow"><i class="fas fa-chevron-left"></i></button>
+    <button class="slider-arrow next-arrow"><i class="fas fa-chevron-right"></i></button>
+</div>
+
+    <!-- Rotating Stats Text + Drive Link (below carousel) -->
+    <div class="hero-sub-text">
+        <div class="rotating-text-container">
+            <p class="rotating-text-item active">Generated <b>70,000+ organic Views</b> On Instagram</p>
+            <p class="rotating-text-item"><b>50,000+ Impressions</b> On LinkedIn In less than 3 Months</p>
+            <p class="rotating-text-item">Reached <b>20,000+ members</b> on linkedin.</p>
+            <p class="rotating-text-item">Worked with <b>more than 5 pages</b> and helped them to grow.</p>
+            <p class="rotating-text-item">Creating content from <b>more than 2 years</b></p>
+            <p class="rotating-text-item">Lets work TOGETHER and grow you and your brand.</p>
+        </div>
+        <div class="more-work-link">
+            <p>
+                See more work in my
+                <a href="https://drive.google.com/drive/folders/1dQ2HZq3uxrV7yxeXy8dwuInGGZW-dM3K" target="_blank"
+                    rel="noopener noreferrer">Google Drive</a>
+            </p>
+        </div>
     </div>
 
     <!-- ===== Main Content ===== -->
@@ -102,64 +177,7 @@
             </ul>
         </div>
 
-        <!-- Project Grid -->
-        <div class="project-grid">
-            <div class="work-item" id="work-1" data-video-src="videos/video1.mp4">
-                <img src="images/achivements.jpeg" alt="Work 1">
-            </div>
 
-            <div class="work-item" id="work-2" data-video-src="videos/video2.mp4">
-                <img src="images/thumb1.jpeg" alt="Work 2">
-            </div>
-
-            <div class="work-item" id="work-3" data-video-src="videos/video3.mp4">
-                <img src="images/experience.jpeg" alt="Work 3">
-            </div>
-
-            <div class="work-item" id="work-4" data-video-src="videos/video4.mp4">
-                <img src="images/thumb2.jpeg" alt="Work 4">
-            </div>
-        </div>
-
-        <!-- Video Modal -->
-        <div class="modal" id="video-modal">
-            <div class="modal-overlay"></div>
-            <div class="modal-content">
-                <span class="close-button" id="close-modal">&times;</span>
-
-                <div class="video-container">
-                    <iframe id="modal-video" src="" frameborder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                        allowfullscreen>
-                    </iframe>
-                </div>
-
-                <div class="modal-footer-note">
-                    Video quality is compressed due to technical limitations.
-                </div>
-            </div>
-        </div>
-
-        <p class="click-hint">click on the cards to see the video</p>
-
-        <!-- Rotating Stats Text -->
-        <div class="rotating-text-container">
-            <p class="rotating-text-item active">Generated <b>70,000+ organic Views</b> On Instagram</p>
-            <p class="rotating-text-item"><b>50,000+ Impressions</b> On LinkedIn In less than 3 Months</p>
-            <p class="rotating-text-item">Reached <b>20,000+ members</b> on linkedin.</p>
-            <p class="rotating-text-item">Worked with <b>more than 5 pages</b> and helped them to grow.</p>
-            <p class="rotating-text-item">Creating content from <b>more than 2 years</b></p>
-            <p class="rotating-text-item">Lets work TOGETHER and grow you and your brand.</p>
-        </div>
-
-        <!-- Google Drive Link -->
-        <div class="more-work-link">
-            <p>
-                See more work in my
-                <a href="https://drive.google.com/drive/folders/1dQ2HZq3uxrV7yxeXy8dwuInGGZW-dM3K" target="_blank"
-                    rel="noopener noreferrer">Google Drive</a>
-            </p>
-        </div>
 
         <!-- Contact Form -->
         <section class="contact-section">

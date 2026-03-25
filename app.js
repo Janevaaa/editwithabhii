@@ -1,139 +1,231 @@
+/* ============================================
+   1. Hero Video Slider
+   ============================================ */
 
-// 1. SELECT the element we want to animate
-const title = document.querySelector('.works-title');
-const scrollIndicator = document.querySelector('.scroll-indicator');
-const blurBar = document.querySelector('.header-blur-bar');
+const slider = document.querySelector('.video-slider');
+const cards = document.querySelectorAll('.video-card');
+const prevBtn = document.querySelector('.prev-arrow');
+const nextBtn = document.querySelector('.next-arrow');
+const heroContainer = document.querySelector('.hero-slider-container');
 
+let currentIndex = 0;
+const totalCards = cards.length;
+let autoSlideInterval = null;
+let isHovering = false;
 
-window.addEventListener('scroll', () => {
+const AUTO_SLIDE_DELAY = 4000; // 4 seconds between slides
 
-    // Get how many pixels we've scrolled from the top
-    let scrollY = window.scrollY;
+/**
+ * Centers the active card in the viewport using translateX.
+ */
+function getSliderOffset() {
+    const activeCard = cards[currentIndex];
+    const cardCenterInSlider = activeCard.offsetLeft + (activeCard.offsetWidth / 2);
+    const viewportCenter = window.innerWidth / 2;
+    return viewportCenter - cardCenterInSlider;
+}
 
-    if (scrollY > 10) {
-        scrollIndicator.style.opacity = '0';
-        blurBar.classList.add('scrolled');
-    } else {
-        scrollIndicator.style.opacity = '1'; // Or '0.4' to match your CSS
-        blurBar.classList.remove('scrolled');
-    }
+/**
+ * Updates slider position, active states, video playback, and control icons.
+ */
+function updateSlider() {
+    cards.forEach((card, index) => {
+        const video = card.querySelector('video');
+        const playPauseIcon = card.querySelector('.play-pause-btn i');
+        const muteIcon = card.querySelector('.mute-btn i');
+        const infoPopup = card.querySelector('.info-popup');
 
-    // --- 3. DO THE MATH ---
+        if (index === currentIndex) {
+            card.classList.add('active');
+            video.play().catch(() => {});
+            playPauseIcon.className = 'fas fa-pause';
+        } else {
+            card.classList.remove('active');
+            video.pause();
+            video.currentTime = 0;
+            playPauseIcon.className = 'fas fa-play';
+            if (infoPopup) infoPopup.classList.remove('visible');
+        }
 
-    let newSize = 6 - (scrollY / 100); 
-
-    // Don't let it get smaller than 2rem (our 'header' size)
-    if (newSize < 3) newSize = 3;
-
-    let newTop = 50 - (scrollY / 10); 
-
-    // Don't let it go past 5% (our 'header' position)
-    if (newTop < 5) newTop = 5;
-
-    // --- 4. APPLY THE NEW STYLES ---
-
-    // requestAnimationFrame makes this animation smoother than
-    // just changing the style directly.
-    window.requestAnimationFrame(() => {
-        title.style.fontSize = `${newSize}rem`;
-        title.style.top = `${newTop}%`;
-        // Keep it centered horizontally
-        title.style.transform = 'translate(-50%, -50%)';
+        muteIcon.className = video.muted ? 'fas fa-volume-mute' : 'fas fa-volume-up';
     });
-}); 
 
-// 
-// --- PASTE THE NEW CODE STARTING HERE ---
-// 
+    const offset = getSliderOffset();
+    slider.style.transform = `translateX(${offset}px)`;
+}
 
-/* --- Modal Logic --- */
+/**
+ * Auto-slide: advances to next slide on a timer.
+ * Pauses when the user hovers over the carousel.
+ */
+function startAutoSlide() {
+    stopAutoSlide();
+    autoSlideInterval = setInterval(() => {
+        if (!isHovering) {
+            currentIndex = (currentIndex + 1) % totalCards;
+            updateSlider();
+        }
+    }, AUTO_SLIDE_DELAY);
+}
 
-// 1. Select all the new elements
-const videoModal = document.getElementById('video-modal');
-const modalVideoPlayer = document.getElementById('modal-video');
-const closeModalButton = document.getElementById('close-modal');
-const workItems = document.querySelectorAll('.work-item');
-const modalOverlay = document.querySelector('.modal-overlay');
-
-// 2. Create function to open the modal
-function openModal(videoSrc) {
-    if (videoSrc) { // Only open if there's a video source
-        modalVideoPlayer.src = videoSrc;
-        videoModal.style.display = 'block';
+function stopAutoSlide() {
+    if (autoSlideInterval) {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = null;
     }
 }
 
-// 3. Create function to close the modal
-function closeModal() {
-    videoModal.style.display = 'none';
-    
-    modalVideoPlayer.src = ""; // Clear the source
-}
+// Pause auto-slide on hover, resume on mouse leave
+heroContainer.addEventListener('mouseenter', () => {
+    isHovering = true;
+});
 
-// 4. Add click listeners to all work cards
-workItems.forEach(item => {
-    item.addEventListener('click', () => {
-        const videoSrc = item.getAttribute('data-video-src');
-        openModal(videoSrc);
+heroContainer.addEventListener('mouseleave', () => {
+    isHovering = false;
+});
+
+// Arrow navigation (resets auto-slide timer)
+nextBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex + 1) % totalCards;
+    updateSlider();
+    startAutoSlide(); // Reset timer after manual interaction
+});
+
+prevBtn.addEventListener('click', () => {
+    currentIndex = (currentIndex - 1 + totalCards) % totalCards;
+    updateSlider();
+    startAutoSlide();
+});
+
+// Click on a side card to bring it into focus
+cards.forEach((card, index) => {
+    card.addEventListener('click', (e) => {
+        if (e.target.closest('.control-btn') || e.target.closest('.info-btn')) return;
+        if (index !== currentIndex) {
+            currentIndex = index;
+            updateSlider();
+            startAutoSlide();
+        }
     });
 });
 
-// 5. Add click listeners to close the modal
-closeModalButton.addEventListener('click', closeModal);
-modalOverlay.addEventListener('click', closeModal);
+// Recalculate centering on window resize
+window.addEventListener('resize', () => {
+    const offset = getSliderOffset();
+    slider.style.transform = `translateX(${offset}px)`;
+});
 
-/* --- Rotating Text Logic --- */
 
-// 1. Select all the text items
-const textItems = document.querySelectorAll('.rotating-text-item');
-let currentItemIndex = 0; // This tracks which item is active
+/* ============================================
+   1b. Video Controls — Play/Pause & Mute/Unmute
+   ============================================ */
 
-// 2. Set an interval to run this function every 3 seconds
-const rotateTextInterval = setInterval(() => {
-    
-    // Check if we have items (so it doesn't crash)
-    if (textItems.length > 0) {
-        // 3. Get the current item and remove 'active' (it fades out)
-        let currentItem = textItems[currentItemIndex];
-        currentItem.classList.remove('active');
-        
-        // 4. Calculate the *next* item's index
-        // The '%' (modulo) makes it loop back to 0
-        currentItemIndex = (currentItemIndex + 1) % textItems.length;
-        
-        // 5. Get the next item and add 'active' (it fades in)
-        let nextItem = textItems[currentItemIndex];
-        nextItem.classList.add('active');
-    }
-    
-}, 3000); // 3000ms = 3 seconds. Change this number to go faster/slower
+document.querySelectorAll('.play-pause-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.video-card');
+        const video = card.querySelector('video');
+        const icon = btn.querySelector('i');
 
-// 1. Select the new elements
-const contactButton = document.getElementById('email-copy-button');
-const clipboardPopup = document.getElementById('clipboard-popup');
-
-// 2. Add a click listener to the button
-// Make sure the button and popup exist before adding a listener
-if (contactButton && clipboardPopup) {
-    contactButton.addEventListener('click', () => {
-        // 3. Get the email from our 'data-email' attribute
-        const emailToCopy = contactButton.getAttribute('data-email');
-        
-        // 4. Use the modern Clipboard API
-        navigator.clipboard.writeText(emailToCopy).then(() => {
-            // --- Success! ---
-            
-            // 5. Show the popup
-            clipboardPopup.classList.add('show');
-            
-            // 6. Hide the popup after 2.5 seconds
-            setTimeout(() => {
-                clipboardPopup.classList.remove('show');
-            }, 2500); // 2500ms = 2.5 seconds
-            
-        }).catch(err => {
-            // --- Error ---
-            console.error('Failed to copy email: ', err);
-        });
+        if (video.paused) {
+            video.play().catch(() => {});
+            icon.className = 'fas fa-pause';
+        } else {
+            video.pause();
+            icon.className = 'fas fa-play';
+        }
     });
+});
+
+document.querySelectorAll('.mute-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.video-card');
+        const video = card.querySelector('video');
+        const icon = btn.querySelector('i');
+
+        video.muted = !video.muted;
+        icon.className = video.muted ? 'fas fa-volume-mute' : 'fas fa-volume-up';
+    });
+});
+
+
+/* ============================================
+   1c. Info Button — Toggle Description Popup
+   ============================================ */
+
+document.querySelectorAll('.info-btn').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = btn.closest('.video-card');
+        const popup = card.querySelector('.info-popup');
+
+        document.querySelectorAll('.info-popup.visible').forEach(p => {
+            if (p !== popup) p.classList.remove('visible');
+        });
+
+        popup.classList.toggle('visible');
+    });
+});
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('.info-btn') && !e.target.closest('.info-popup')) {
+        document.querySelectorAll('.info-popup.visible').forEach(p => {
+            p.classList.remove('visible');
+        });
+    }
+});
+
+
+// Initialize on page load
+window.addEventListener('load', () => {
+    updateSlider();
+    startAutoSlide();
+});
+
+
+/* ============================================
+   2. Rotating Stats Text
+   ============================================ */
+
+const textItems = document.querySelectorAll('.rotating-text-item');
+let currentItemIndex = 0;
+
+setInterval(() => {
+    if (textItems.length > 0) {
+        textItems[currentItemIndex].classList.remove('active');
+        currentItemIndex = (currentItemIndex + 1) % textItems.length;
+        textItems[currentItemIndex].classList.add('active');
+    }
+}, 3000);
+
+
+/* ============================================
+   3. Dynamic Footer Year
+   ============================================ */
+
+const yearSpan = document.getElementById('current-year');
+if (yearSpan) {
+    yearSpan.textContent = new Date().getFullYear();
 }
+
+
+/* ============================================
+   4. Mobile Menu — Expand Header
+   ============================================ */
+
+const hamburgerBtn = document.getElementById('hamburger-btn');
+const mainHeader = document.getElementById('main-header');
+
+hamburgerBtn.addEventListener('click', () => {
+    mainHeader.classList.toggle('expanded');
+    hamburgerBtn.classList.toggle('active');
+});
+
+// Close dropdown when clicking a link
+document.querySelectorAll('.dropdown-link').forEach(link => {
+    link.addEventListener('click', () => {
+        mainHeader.classList.remove('expanded');
+        hamburgerBtn.classList.remove('active');
+    });
+});
